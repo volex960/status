@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>حالة الشغل — VIZORA</title>
-<meta name="description" content="صفحة حالة عربية: إيه اللي شغال، إيه اللي واقف، وإيه اللي محتاج منك — محدَّثة أول بأول.">
+<meta name="description" content="صفحة حالة عربية: إيه اللي شغال، إيه اللي تم، إيه اللي واقف، وإيه اللي محتاج منك.">
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#0f1620">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
@@ -17,6 +17,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:15px;line-height:1.65}
+a{color:inherit;text-decoration:none}
 .wrap{max-width:640px;margin:0 auto;padding:14px 12px 40px}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px 12px}
 .brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.98rem;color:#fff;text-decoration:none}
@@ -31,16 +32,19 @@ button:active{background:#243244}
 .group{margin-bottom:16px}
 h2{display:flex;align-items:center;gap:8px;font-size:.92rem;margin:0 0 8px;color:#dbe5ef}
 .dot{width:9px;height:9px;border-radius:50%}
-.dot.need{background:var(--amber)} .dot.work{background:var(--blue)} .dot.blocked{background:var(--red)}
+.dot.need{background:var(--amber)} .dot.work{background:var(--blue)} .dot.done{background:var(--green)} .dot.blocked{background:var(--red)}
 .count{margin-inline-start:auto;color:var(--muted);font-size:.74rem;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:1px 8px}
 .card{display:flex;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px}
+a.card:hover{background:#1c2836}
 .card .ic{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;margin-top:2px}
 .card .txt{flex:1;min-width:0}
 .card b{display:block;font-size:.9rem;font-weight:700}
 .card .txt span{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
 .tag{flex:0 0 auto;font-size:.7rem;font-weight:800;border-radius:99px;padding:2px 8px;align-self:center}
+.go{flex:0 0 auto;font-size:.7rem;font-weight:800;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:2px 7px;align-self:center}
 .card.need{border-color:#3a2f16} .card.need .ic{background:var(--amberbg);color:var(--amber)} .card.need .tag{background:var(--amberbg);color:var(--amber)}
 .card.work{border-color:#1c3245} .card.work .ic{background:var(--bluebg);color:var(--blue)} .card.work .tag{background:var(--bluebg);color:var(--blue)}
+.card.done{border-color:#1b3a2a} .card.done .ic{background:var(--greenbg);color:var(--green)} .card.done .tag{background:var(--greenbg);color:var(--green)}
 .card.blocked{border-color:#3a1f1a} .card.blocked .ic{background:var(--redbg);color:var(--red)} .card.blocked .tag{background:var(--redbg);color:var(--red)}
 footer{color:var(--muted);font-size:.76rem;text-align:center;padding:10px 4px 0;line-height:1.9}
 footer a{color:#9fb3c6}
@@ -56,11 +60,11 @@ footer a{color:#9fb3c6}
 <div class="wrap">
   <header>
     <a class="brand" href="https://volex960.github.io/work/"><img src="logo.svg" alt="" width="24" height="24"> VIZORA</a>
-    <a class="brand" href="https://volex960.github.io/work/" style="font-size:.78rem;color:#9fb3c6;font-weight:600">كل شغلنا ←</a>
+    <a href="https://volex960.github.io/work/" style="font-size:.78rem;color:#9fb3c6">كل شغلنا ←</a>
   </header>
 
   <h1>حالة الشغل</h1>
-  <p class="sub">إيه اللي شغال، إيه اللي واقف، وإيه اللي محتاج منك — في صفحة واحدة.</p>
+  <p class="sub">إيه اللي محتاج منك، إيه اللي شغال، إيه اللي تم، وإيه اللي واقف — في صفحة واحدة.</p>
   <div class="meta">
     <button id="refresh" type="button">
       <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
@@ -76,11 +80,11 @@ footer a{color:#9fb3c6}
         <div class="txt"><b>باسورد الأدمن لموقع كورة</b><span>لينك الخزنة اتبعت — مستني تدخّله</span></div>
         <span class="tag">محتاجك</span>
       </div>
-      <div class="card need">
+      <a class="card need" href="https://volex960.github.io/mal3ab/" target="_blank" rel="noopener">
         <span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5"/><circle cx="12" cy="16.5" r="1" fill="currentColor" stroke="none"/><path d="M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
         <div class="txt"><b>تجربة تطبيق كورة على الموبايل</b><span>نزّله وجرّبه وقولي إيه اللي ناقص</span></div>
-        <span class="tag">محتاجك</span>
-      </div>
+        <span class="go">فتح</span><span class="tag">محتاجك</span>
+      </a>
       <div class="card need">
         <span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5"/><circle cx="12" cy="16.5" r="1" fill="currentColor" stroke="none"/><path d="M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
         <div class="txt"><b>تسجيل صوت لدرس الإعلانات</b><span>درس الإعلانات في كورس كورة محتاج صوتك</span></div>
@@ -89,11 +93,11 @@ footer a{color:#9fb3c6}
   </section>
   <section class="group">
     <h2><span class="dot work"></span>شغال دلوقتي<span class="count">5</span></h2>
-      <div class="card work">
+      <a class="card work" href="https://volex960.github.io/mal3ab/" target="_blank" rel="noopener">
         <span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/></svg></span>
         <div class="txt"><b>تطبيق كورة</b><span>الدوري التركي + القائمة الجانبية + البحث + الاسم في النص</span></div>
-        <span class="tag">شغال</span>
-      </div>
+        <span class="go">فتح</span><span class="tag">شغال</span>
+      </a>
       <div class="card work">
         <span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/></svg></span>
         <div class="txt"><b>تطبيق الدليل</b><span>هيبدأ بعد كورة</span></div>
@@ -116,12 +120,30 @@ footer a{color:#9fb3c6}
       </div>
   </section>
   <section class="group">
-    <h2><span class="dot blocked"></span>واقف على طرف تاني<span class="count">4</span></h2>
-      <div class="card blocked">
-        <span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg></span>
-        <div class="txt"><b>نافذة الدخول على بلوجر</b><span>محجوبة من جوجل — مستنيين تتفتح</span></div>
-        <span class="tag">واقف</span>
+    <h2><span class="dot done"></span>تم النهاردة<span class="count">4</span></h2>
+      <a class="card done" href="https://volex960.github.io/mal3ab/" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="txt"><b>تطبيق كورة</b><span>النسخة شغالة على الويب — لينك الـAPK لسه مش عندي، ابعتهولي وأنا أحطه</span></div>
+        <span class="go">فتح</span><span class="tag">تم</span>
+      </a>
+      <a class="card done" href="https://mal3ab-alkora.blogspot.com/" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="txt"><b>إصلاح نافذة الدخول على البلوجر</b><span>اتصلح في ثيم بلوجر واتأكد على مدونة كورة</span></div>
+        <span class="go">فتح</span><span class="tag">تم</span>
+      </a>
+      <a class="card done" href="https://volex960.github.io/mal3ab/" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="txt"><b>لينك التطبيق على Pages</b><span>التطبيق متاح على GitHub Pages</span></div>
+        <span class="go">فتح</span><span class="tag">تم</span>
+      </a>
+      <div class="card done">
+        <span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="txt"><b>إيميل مايكروسوفت</b><span>اتعمل واشتغل</span></div>
+        <span class="tag">تم</span>
       </div>
+  </section>
+  <section class="group">
+    <h2><span class="dot blocked"></span>واقف على طرف تاني<span class="count">3</span></h2>
       <div class="card blocked">
         <span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg></span>
         <div class="txt"><b>أدسنس</b><span>في مراجعة جوجل من ٩ ديسمبر</span></div>
@@ -140,19 +162,15 @@ footer a{color:#9fb3c6}
   </section>
 
   <footer>
-    <p>الصفحة دي بتتحدّث يدويًا مع كل خطوة كبيرة · <a href="https://volex960.github.io/work/">كل شغلنا</a> · volex131@gmail.com</p>
+    <p>الصفحة دي بتتحدّث مع كل خطوة كبيرة · <a href="https://volex960.github.io/work/">كل شغلنا</a> · volex131@gmail.com</p>
   </footer>
 </div>
 <script>
-var UPDATED = "2026-12-11T20:00:00+02:00";
+var UPDATED = "2026-12-11T20:05:00+02:00";
 (function(){
-  var d = new Date(UPDATED);
   var fmt = new Intl.DateTimeFormat('ar-EG', {day:'numeric', month:'long', hour:'2-digit', minute:'2-digit'});
-  document.getElementById('stamp').textContent = fmt.format(d);
-  document.getElementById('refresh').addEventListener('click', function(){
-    this.disabled = true;
-    location.reload();
-  });
+  document.getElementById('stamp').textContent = fmt.format(new Date(UPDATED));
+  document.getElementById('refresh').addEventListener('click', function(){ this.disabled = true; location.reload(); });
 })();
 </script>
 </body>
